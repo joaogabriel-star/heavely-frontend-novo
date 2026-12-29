@@ -31,9 +31,9 @@ export const authService = {
     const response = await api.post('/auth/cadastro-admin', dados);
     return response.data;
   },
-  enviarDocumentos: async (idUsuario, formData) => {
+  enviarDocumentos: async (idUsuario, formData, uploadToken) => {
     const response = await api.post(`/auth/cadastro/${idUsuario}/documentos`, formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: { 'Content-Type': 'multipart/form-data', 'X-Upload-Token': uploadToken },
     });
     return response.data;
   },

@@ -266,11 +266,11 @@ const handleSubmit = (e) => {
 
             if (arquivoNadaConsta) formDataDocs.append('NadaConsta', arquivoNadaConsta);
 
-            await authService.enviarDocumentos(resultadoCadastro.idUsuario, formDataDocs);
+            await authService.enviarDocumentos(resultadoCadastro.idUsuario, formDataDocs, resultadoCadastro.uploadToken);
 
           } catch (uploadError) {
 
-            showToast('Cadastro realizado com sucesso! Porém houve um erro ao enviar seus documentos — você poderá reenviá-los depois. Detalhe: ' + (uploadError.response?.data?.mensagem || 'erro desconhecido'), 'warning');
+            showToast('Cadastro realizado com sucesso! Porém houve um erro ao enviar seus documentos — procure a coordenação para enviá-los. Detalhe: ' + (uploadError.response?.data?.mensagem || 'erro desconhecido'), 'warning');
 
             navigate('/login');
 
